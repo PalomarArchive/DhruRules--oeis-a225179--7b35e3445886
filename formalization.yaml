@@ -1,0 +1,88 @@
+version: v0.4
+project:
+  name: "A counterexample to the unbordered-factor conjecture in OEIS A225179"
+  description: >-
+    The continued-fraction minimum defining OEIS A225179 is 24 at length 150.
+    An explicit unbordered binary word of that length has exactly 22 distinct
+    nonempty unbordered factors, disproving the conjectured extremal
+    interpretation. A second unbordered word has length 42 and 16 such
+    factors. Its halves of length 21 contain 7 and 9 ones.
+  authors: ["Dhruvik Patel"]
+  responsible_maintainers: ["Dhruvik Patel"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["68R15"]
+sources:
+  - title: "A counterexample to the unbordered-factor conjecture in OEIS A225179"
+    type: "original-proof"
+    relationship: "other"
+    note: "This repository first presents this project’s proof and finite certificates. Earlier publication of the same conclusion has not been ruled out."
+  - title: "OEIS A225179, continued-fraction minimum and conjecture on unbordered factors"
+    id: "https://oeis.org/A225179"
+    type: "other"
+    relationship: "other"
+    note: "The entry supplies the numerical conjecture disproved here and the arithmetic definition used to test it."
+    contributors:
+      - name: "Kalle Saari"
+        role: "sequence author and proposer of the extremal problem"
+  - title: "Minimum number of unbordered factors, problem 1, Fields Institute Workshop on Challenges in Combinatorics on Words (2013)"
+    id: "https://www.fields.utoronto.ca/programs/scientific/12-13/words/OpenProblemList.pdf"
+    type: "other"
+    relationship: "background"
+    contributors:
+      - name: "Kalle Saari"
+        role: "problem proposer"
+  - title: "Minimal non-convex words"
+    id: "https://doi.org/10.1016/j.tcs.2010.06.025"
+    type: "paper"
+    authors: ["Xavier Provençal"]
+    relationship: "background"
+  - title: "Some results on digital segments and balanced words"
+    id: "https://doi.org/10.1016/j.tcs.2024.114935"
+    type: "paper"
+    authors: ["Alessandro De Luca", "Gabriele Fici"]
+    relationship: "background"
+related_formalizations: []
+status:
+  scope: "Three compared theorems. The exact global minima and the first-failure claims are separate finite enumerations."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: "Lean 4, a Python verifier using literal strings, and two JavaScript enumerators."
+      prompting_notes: "Dhruvik Patel selected the problem and directed the investigation and public submission."
+  notes: >-
+    OpenAI Codex found the witnesses, developed the argument, wrote the Lean
+    proofs and verification programs, and drafted the note.
+fidelity:
+  divergences: >-
+    The OEIS continued-fraction formula has admissible pairs for n >= 3.
+    Finite alphabets are encoded by natural bases of at least two, and word
+    length is explicit to retain zero digits. One-letter alphabets embed in
+    a two-letter alphabet. The length-42 certificate records the count and
+    the imbalance of the word. Its global minimality and the first lengths
+    of failure come from separate exhaustive searches.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "The Lean development and separate string computations were checked in this project. No external expert review is claimed."
+alignment:
+  namespace: "A225179"
+  statements:
+    - source: "The equality conjectured in the COMMENTS of A225179, negated."
+      lean: "A225179.counterexample"
+      module: "Counterexample"
+      status: "proved"
+    - source: "An explicit strict witness to failure at length 150."
+      lean: "A225179.length150_certificate"
+      module: "Counterexample"
+      status: "proved"
+    - source: "Unbordered-factor count and unequal half-weights in the length-42 word."
+      lean: "A225179.length42_certificate"
+      module: "Counterexample"
+      status: "proved"

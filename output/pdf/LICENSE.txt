@@ -1,0 +1,9 @@
+A counterexample to the conjecture in OEIS A225179
+Copyright 2026 Dhruvik Patel
+
+The manuscript in A225179-counterexample.pdf is licensed under Creative
+Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+Credit Dhruvik Patel, retain the account of OpenAI Codex's contribution,
+identify the version used, and indicate changes.

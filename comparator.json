@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Counterexample",
+  "theorem_names": [
+    "A225179.counterexample",
+    "A225179.length150_certificate",
+    "A225179.length42_certificate"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

@@ -1,0 +1,9 @@
+name = "OeisA225179"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Counterexample"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Counterexample"
